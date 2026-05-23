@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beban Pikiran</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      background:#f2f2f2;
+      font-family:Arial, sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      overflow:hidden;
+    }
+
+    .container{
+      text-align:center;
+      margin-top:40px;
+      width:100%;
+    }
+
+    h1{
+      color:#444;
+    }
+
+    input{
+      width:300px;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #999;
+      font-size:16px;
+      outline:none;
+    }
+
+    .box{
+      width:170px;
+      height:170px;
+      background:#9fc5ff;
+      border-radius:20px;
+      margin:30px auto 0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:22px;
+      transition:transform 0.3s ease;
+      box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Beban Pikiran 🧠</h1>
+
+    <p>Ketik beban pikiranmu di bawah ini</p>
+
+    <input 
+      type="text" 
+      id="inputText" 
+      placeholder="Contoh: tugas banyak, capek..."
+    >
+
+    <div class="box" id="box">
+      😵‍💫
+    </div>
+
+  </div>
+
+  <script>
+
+    const input = document.getElementById("inputText");
+    const box = document.getElementById("box");
+
+    input.addEventListener("input", function(){
+
+      let panjangText = input.value.length;
+
+      let turun = panjangText * 4;
+
+      box.style.transform = `translateY(${turun}px)`;
+
+    });
+
+  </script>
+
+</body>
+</html>
